@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright Saver account concept | Sunified</title>
+<meta name="description" content="A concept mock-up by Sunified of a fee-less account where signed solar panel readings mint bands of CO2 avoided.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Bright Saver account concept | Sunified">
+<meta property="og:description" content="A concept mock-up by Sunified of a fee-less account where signed solar panel readings mint bands of CO2 avoided.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23F1CC7B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Palette. terra-deep is a darker terracotta used wherever terracotta carries text, so text reaches 4.5:1. */
+:root{--ink:#262A34;--paper:#F7F2EF;--terra:#C97850;--terra-deep:#A65530;--sage:#C2D6B8;--green:#1E4D1D;--gold:#F1CC7B;--moss:#546747;--line:#E6DFD9;--focus:#1D4ED8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9E3DD;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+a{color:var(--green);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Disclaimer bar: always visible, not dismissible */
+.site-head{position:sticky;top:0;z-index:10}
+.notice{margin:0;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.45;font-weight:500;text-align:center;padding:8px 16px}
+
+/* Page layout: intro, phone, info. Phone sits beside the text on wide screens. */
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 32px;display:grid;gap:24px 40px;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "phone" "info";justify-items:center}
+.intro{grid-area:intro;width:100%;max-width:520px}
+.info{grid-area:info;width:100%;max-width:520px}
+.phone-col{grid-area:phone;width:100%;display:flex;justify-content:center}
+@media (min-width:860px){
+  .wrap{grid-template-columns:minmax(0,420px) 390px;grid-template-rows:auto 1fr;grid-template-areas:"intro phone" "info phone";justify-content:center;justify-items:stretch;align-items:start}
+  .phone-col{position:sticky;top:64px}
+}
+.intro h1{font-size:26px;margin:8px 0 8px}
+.intro p,.info p,.info li{font-size:14px;line-height:1.55;color:#3d4250;margin:0 0 12px}
+.info h2{font-size:17px;margin:20px 0 8px}
+.info h2:first-child{margin-top:0}
+.info ol{margin:0 0 12px;padding-left:22px}
+.info li{margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--green);background:var(--sage);border-radius:999px;padding:4px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #cfc7c0;background:#fff;font:600 14px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hint{font-size:13px !important}
+.site-foot{max-width:1040px;margin:0 auto;padding:16px 16px 40px;font-size:14px;color:#3d4250;text-align:center;line-height:1.8}
+.site-foot a{display:inline-block;padding:10px 6px}
+
+/* Phone (design kept from the source mock-up) */
+.phone{width:390px;max-width:100%;min-height:844px;background:var(--paper);border-radius:36px;box-shadow:0 20px 50px rgba(38,42,52,.25);overflow:hidden;display:flex;flex-direction:column}
+.top{padding:28px 20px 12px;display:flex;align-items:center;gap:12px}
+.top h2{margin:0;font-size:22px}
+.top h2:focus{outline:none}
+.back{width:44px;height:44px;border-radius:22px;border:1px solid #D9D2CC;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pad{padding:0 20px}
+.note{font-size:13px;color:var(--moss);margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.dark{background:var(--ink);color:var(--paper);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.lbl{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--sage)}
+.lbl.on-light{color:var(--moss)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:rgba(255,255,255,.08);border-radius:12px;padding:10px;min-width:0}
+.tile b{font-size:18px;display:block;white-space:nowrap}.tile span{font-size:11px;color:var(--sage)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:44px}
+.bars i{flex:1;border-radius:2px 2px 0 0}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.act{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:14px;padding:12px 8px;min-height:64px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;background:#fff;color:var(--ink);border:1px solid #D9D2CC}
+.act.primary{background:var(--terra-deep);color:#fff;border:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{min-height:48px;border-radius:14px;border:0;background:var(--terra-deep);color:#fff;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;width:100%}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink);font-weight:600}
+.who{display:flex;align-items:center;gap:12px;width:100%;border-radius:14px;padding:12px 14px;min-height:56px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;background:var(--paper);border:1px solid #D9D2CC;margin-bottom:10px}
+.who[aria-pressed="true"]{background:#fff;border-color:var(--terra)}
+.ini{width:36px;height:36px;border-radius:18px;background:var(--sage);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto}
+.amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.amts button{min-height:48px;border-radius:12px;border:1px solid #D9D2CC;background:#fff;color:var(--ink);font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
+.amts button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.band{width:100%;display:grid;grid-template-columns:14px 64px 1fr 70px;gap:10px;align-items:center;padding:7px 14px;min-height:44px;background:#fff;border:0;border-bottom:1px solid #F3EEE9;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer}
+.band[aria-pressed="true"]{background:#FBF6EC}
+.sw{width:14px;height:24px;border-radius:4px}
+.chips{display:flex;gap:3px;height:14px;overflow:hidden}.chips i{width:9px;height:14px;border-radius:2px;flex:0 0 auto}
+.trade{display:flex;flex-wrap:wrap;gap:8px}
+.trade button{flex:1 1 150px;min-height:44px;border-radius:12px;border:1px solid var(--sage);background:transparent;color:var(--paper);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.trade button.up{background:var(--terra-deep);border:0;color:#fff}
+.st{display:grid;grid-template-columns:50px minmax(0,1fr) 64px 66px;gap:8px;padding:10px 14px;font-size:13px;border-bottom:1px solid #F3EEE9;align-items:center}
+.foot{margin-top:auto;padding:14px 20px 26px;font-size:11px;color:var(--moss);display:flex;justify-content:space-between;gap:10px}
+.mts{color:var(--terra-deep)}
+
+/* Focus ring: blue on light surfaces, gold inside the dark card */
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.dark button:focus-visible,.notice a:focus-visible{outline-color:var(--gold)}
+
+/* Narrow screens: phone fills the width, slightly tighter inner spacing */
+@media (max-width:420px){
+  .wrap{padding:16px 8px 24px}
+  .intro,.info{padding:0 8px}
+  .phone{border-radius:28px}
+  .pad{padding:0 14px}
+  .top{padding:22px 14px 12px}
+  .dark{padding:16px}
+  .tile{padding:8px}
+  .tile b{font-size:15px}
+  .band{grid-template-columns:14px 56px 1fr 62px;padding:7px 12px}
+  .st{grid-template-columns:44px minmax(0,1fr) 58px 62px;gap:6px;padding:10px 10px}
+  .foot{padding:14px 14px 22px}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <p class="notice" id="notice">Concept mock-up by Sunified, prepared for discussion with Bright Saver. Not a Bright Saver product or service. All figures are sample data.</p>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="page-title">
+    <span class="tag">Concept mock-up, sample data</span>
+    <h1 id="page-title">Bright Saver account</h1>
+    <p>A fee-less account for every Bright Saver member. Each panel carries a TRUEZERO sensor that signs a reading every 30 seconds. Every signed reading mints a rainbow band of CO2 avoided. Bands accumulate, trade like coins and can be gifted. It is not money. It is money-like, as airline miles are, but every band is a real measurement.</p>
+    <nav aria-label="Phone screens"><div class="tabs" id="tabs"></div></nav>
+    <p class="hint">Everything on the phone is clickable.</p>
+  </section>
+
+  <div class="phone-col">
+    <div class="phone" id="phone" role="region" aria-label="Phone mock-up"></div>
+  </div>
+
+  <section class="info" aria-label="About the concept">
+    <h2>How it works</h2>
+    <ol>
+      <li>A TRUEZERO sensor on each panel signs a reading every 30 seconds.</li>
+      <li>Each signed reading mints a rainbow band of CO2 avoided.</li>
+      <li>Bands accumulate, trade and can be gifted to a neighbour, a school or the community pool, with no fees.</li>
+    </ol>
+
+    <h2>The physics, indicative</h2>
+    <p>A 180 W panel in full sun, after typical losses, makes about 1.25 Wh in 30 seconds. At a US average grid factor of about 0.39 kg CO2 per kWh, that is about 0.5 g of CO2 avoided. So one 500 mg band is one panel in full sun for 30 seconds.</p>
+    <p>A 360 W kit makes roughly 40 kWh a month, about 15 kg of CO2 avoided. These are indicative figures, not measurements.</p>
+
+    <h2>What it is not</h2>
+    <p>It is not money. There is no cash and there are no tokens in this version. It is money-like, as airline miles are, but every band is a signed measurement.</p>
+  </section>
+</main>
+<footer class="site-foot">
+  Sunified Group, December 2026.
+  <a href="https://www.sunified.com" target="_blank" rel="noopener">sunified.com</a>
+  <a href="https://truezero.sunified.ai" target="_blank" rel="noopener">truezero.sunified.ai</a>
+</footer>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+/* Band denominations, smallest first */
+var D=[{mg:50,l:'50 mg',c:'#D84A3A'},{mg:100,l:'100 mg',c:'#E8853A'},{mg:200,l:'200 mg',c:'#E9B93A'},{mg:500,l:'500 mg',c:'#9DBB3C'},{mg:1000,l:'1 g',c:'#4F9D4E'},{mg:2000,l:'2 g',c:'#2E8B8B'},{mg:5000,l:'5 g',c:'#3F6FD1'},{mg:10000,l:'10 g',c:'#5B4BC4'},{mg:20000,l:'20 g',c:'#8E4FB8'}];
+/* Sample state, held in memory only */
+var S={screen:'home',to:0,amt:1,sent:false,sel:3,counts:[7,12,9,14,6,4,3,1,0],gifted:12,msg:'Pick a band, then break it down or combine it up.'};
+var PEOPLE=[{i:'MO',n:'Maya Okafor',s:'Neighbour, Cedar Street'},{i:'LE',n:'Lincoln Elementary',s:'School, 2 kits'},{i:'BS',n:'Bright Saver community pool',s:'Shared with members without a kit yet'}];
+var GIFTS=[{mg:100,l:'100 mg'},{mg:500,l:'500 mg'},{mg:1000,l:'1 g'},{mg:5000,l:'5 g'}];
+var SCREENS=[['home','Account home'],['gift','Gift bands'],['statement','Statement'],['bands','Rainbow bands']];
+var IDS=SCREENS.map(function(s){return s[0]});
+
+function fmt(mg){return mg>=1000?(mg/1000).toFixed(2).replace(/\.?0+$/,'')+' g':mg+' mg'}
+function total(){return S.counts.reduce(function(a,n,i){return a+n*D[i].mg},0)}
+function nBands(){return S.counts.reduce(function(a,n){return a+n},0)}
+function say(t){var l=document.getElementById('live');l.textContent='';setTimeout(function(){l.textContent=t},30)}
+
+var back='<button class="back" data-go="home" aria-label="Back to account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262A34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>';
+
+function home(){
+  var hs=[0,0,0,0,0,0,4,14,30,52,70,88,100,96,84,66,44,22,8,0,0,0,0,0];
+  var bars=hs.map(function(h,i){return '<i style="height:'+Math.max(2,Math.round(h*.44))+'px;background:'+(i>=8&&i<=16?'#F1CC7B':'#546747')+'"></i>'}).join('');
+  var rb=['#D84A3A','#E8853A','#E9B93A','#4F9D4E','#3F6FD1','#8E4FB8'].map(function(c){return '<span style="width:4px;height:18px;border-radius:2px;background:'+c+'"></span>'}).join('');
+  return '<h2 class="sr" tabindex="-1">Account home</h2><div class="top" style="justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="6" fill="#F1CC7B"/><g stroke="#C97850" stroke-width="2" stroke-linecap="round"><line x1="13" y1="1" x2="13" y2="5"/><line x1="13" y1="21" x2="13" y2="25"/><line x1="1" y1="13" x2="5" y2="13"/><line x1="21" y1="13" x2="25" y2="13"/><line x1="4.5" y1="4.5" x2="7.3" y2="7.3"/><line x1="18.7" y1="18.7" x2="21.5" y2="21.5"/><line x1="4.5" y1="21.5" x2="7.3" y2="18.7"/><line x1="18.7" y1="7.3" x2="21.5" y2="4.5"/></g></svg><b style="font-size:18px">Bright Saver</b><span style="font-size:11px;font-weight:600;color:#1E4D1D;background:#C2D6B8;border-radius:999px;padding:3px 8px">Account</span></div><span class="ini" style="background:#fff;border:1px solid #D9D2CC;color:#262A34;width:44px;height:44px;border-radius:22px" aria-label="Signed in as JM">JM</span></div>'
+  +'<div class="pad"><p class="note">Hi Jordan. Your kit is signing every 30 seconds.</p>'
+  +'<div class="dark"><div class="row"><span class="lbl">Verified this month</span><span style="font-size:11px;color:#F1CC7B">Sample data</span></div>'
+  +'<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:44px;font-weight:700;line-height:1">41.8</span><span style="font-size:16px;color:#C2D6B8">kWh</span></div>'
+  +'<div class="tiles"><div class="tile"><b data-k="held">'+nBands()+'</b><span>bands held</span></div><div class="tile"><b>'+fmt(total())+'</b><span>CO2 in bands</span></div><div class="tile"><b>'+S.gifted+'</b><span>bands gifted</span></div></div>'
+  +'<div class="bars" aria-hidden="true">'+bars+'</div><div class="row" style="font-size:11px;color:#C2D6B8"><span>Today, hourly</span><span>Each 30-second reading mints a band</span></div></div>'
+  +'<div class="acts"><button class="act primary" data-go="gift"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Gift</button>'
+  +'<button class="act" data-go="bands"><span style="display:flex;gap:2px;height:20px;align-items:center" aria-hidden="true">'+rb+'</span>Bands</button>'
+  +'<button class="act" data-go="statement"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262A34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Statement</button></div>'
+  +'<div class="card row" style="margin-top:14px"><div><div style="font-size:14px;font-weight:600">My kit: 360 W balcony kit</div><div style="font-size:12px;color:#546747">2 panels, TRUEZERO sensor on each, one microinverter</div></div><div style="display:flex;gap:6px" aria-hidden="true"><div style="width:22px;height:30px;background:#1E4D1D;border-radius:3px"></div><div style="width:22px;height:30px;background:#1E4D1D;border-radius:3px"></div></div></div>'
+  +'<div class="card" style="margin-top:14px"><div class="row" style="margin-bottom:8px"><b style="font-size:14px">Cedar Street this week</b><span style="font-size:12px;color:#546747">Sample</span></div>'
+  +[[1,'Priya, 2 kits','63.2'],[2,'Jordan (you)','41.8'],[3,'The Okafors','38.5']].map(function(r){return '<div class="row" style="font-size:13px;padding:3px 0"><span class="mts" style="width:18px;font-weight:700">'+r[0]+'</span><span style="flex:1">'+r[1]+'</span><b>'+r[2]+' kWh</b></div>'}).join('')+'</div></div>'
+  +'<div class="foot"><span>No fees. Every credit is signed at the panel.</span><b class="mts">Mine the Sun</b></div>';
+}
+
+function gift(){
+  var g=GIFTS[S.amt],p=PEOPLE[S.to],reads=Math.max(1,Math.round(g.mg/500));
+  return '<div class="top">'+back+'<h2 tabindex="-1">Gift bands</h2></div><div class="pad"><p class="note">From your Bright Saver account. No fees. A gift moves bands and their panel signatures, not money.</p>'
+  +'<div class="lbl on-light" style="margin-bottom:8px">To</div>'
+  +PEOPLE.map(function(w,i){return '<button class="who" data-to="'+i+'" aria-pressed="'+(i===S.to)+'"><span class="ini" aria-hidden="true">'+w.i+'</span><span><b style="font-size:14px;display:block">'+w.n+'</b><span style="font-size:12px;color:#546747">'+w.s+'</span></span></button>'}).join('')
+  +'<div class="lbl on-light" style="margin:8px 0">Amount of CO2 avoided</div><div class="amts">'+GIFTS.map(function(a,i){return '<button data-amt="'+i+'" aria-pressed="'+(i===S.amt)+'">'+a.l+'</button>'}).join('')+'</div>'
+  +'<p class="note" style="margin-top:8px" id="holding">You hold '+fmt(total())+' of CO2 in <span data-k="held">'+nBands()+'</span> bands.</p>'
+  +'<div class="card" style="font-size:13px;display:flex;flex-direction:column;gap:6px"><div class="row"><span style="color:#546747">Gift</span><b>'+g.l+' CO2 to '+p.n+'</b></div><div class="row"><span style="color:#546747">Fee</span><b style="color:#1E4D1D">0.00</b></div><div class="row"><span style="color:#546747">Proof</span><b>about '+reads+' signed 30-second reading'+(reads>1?'s':'')+'</b></div></div>'
+  +(S.sent?'<div id="sent" style="margin-top:14px;background:#C2D6B8;color:#1E4D1D;border-radius:16px;padding:14px 16px;font-size:14px;font-weight:600">Sent. '+p.n+' will see it in their account now.</div>':'')
+  +'</div><div style="margin-top:auto;padding:14px 20px 8px"><button class="btn" data-send="1">Send gift</button></div><div class="foot" style="margin-top:0;justify-content:center"><span>Bands are not money. They are signed measurements. Mine the Sun.</span></div>';
+}
+
+function statement(){
+  /* Statement accounts in CO2 avoided. Balance is all CO2 avoided this month; gifts move bands, not the balance. */
+  var rows=[['10 Dec','Signed readings','2.9 kWh, 9 sunny hours, both panels','+1.13 kg','16.30 kg',1],['9 Dec','Signed readings','2.4 kWh, 8 sunny hours','+0.94 kg','15.17 kg',1],['8 Dec','Gift to Lincoln Elementary','4 bands of 500 mg','-2 g','14.23 kg',0],['8 Dec','Signed readings','1.6 kWh, panel 2 shaded 2&nbsp;h','+0.62 kg','14.23 kg',1],['7 Dec','Signed readings','3.1 kWh, 9 sunny hours','+1.21 kg','13.61 kg',1],['6 Dec','Gift to Maya Okafor','1 band of 1 g','-1 g','12.40 kg',0],['6 Dec','Signed readings','2.7 kWh, 8 sunny hours','+1.05 kg','12.40 kg',1],['5 Dec','Signed readings','1.2 kWh, overcast','+0.47 kg','11.35 kg',1]];
+  return '<div class="top">'+back+'<h2 tabindex="-1">Statement</h2></div><div class="pad"><p class="note">December 2026. Every line is a signed reading from your kit, checkable by anyone you share it with. Sample data.</p>'
+  +'<div class="tiles"><div class="tile" style="background:#262A34;color:#F7F2EF"><b>41.8</b><span>kWh verified</span></div><div class="tile" style="background:#fff;border:1px solid #E6DFD9"><b>16.3 kg</b><span style="color:#546747">CO2 avoided</span></div><div class="tile" style="background:#fff;border:1px solid #E6DFD9"><b class="mts">'+S.gifted+'</b><span style="color:#546747">bands gifted</span></div></div>'
+  +'<div class="card" style="padding:0;margin-top:14px;overflow:hidden" role="table" aria-label="Statement entries" id="stmt"><div class="st" role="row" style="font-size:11px;letter-spacing:.3px;text-transform:uppercase;color:#546747"><span role="columnheader">Date</span><span role="columnheader">Entry</span><span role="columnheader" style="text-align:right">CO2</span><span role="columnheader" style="text-align:right">Balance</span></div>'
+  +rows.map(function(r){return '<div class="st" role="row"><span role="cell" style="color:#546747;font-size:12px">'+r[0]+'</span><span role="cell"><b style="display:block">'+r[1]+'</b><span style="font-size:11px;color:#546747">'+r[2]+'</span></span><b role="cell" style="text-align:right;white-space:nowrap;color:'+(r[5]?'#1E4D1D':'#A65530')+'">'+r[3]+'</b><span role="cell" style="text-align:right;white-space:nowrap">'+r[4]+'</span></div>'}).join('')+'</div>'
+  +'<p class="note" style="font-size:11px;margin:10px 2px 0">Balance is all CO2 avoided this month. Bands are the part you hold as loose change to gift and trade.</p></div>'
+  +'<div style="margin-top:auto;padding:14px 20px 8px"><button class="btn ghost">Share verified statement</button></div><div class="foot" style="margin-top:0;justify-content:center"><span>Signed by TRUEZERO sensors, panel 1 and panel 2. Proof of Fusion.</span></div>';
+}
+
+/* Trade options for the selected band: up to 3 break-downs (largest first) and up to 2 combine-ups
+   (nearest first). A band breaks only into a smaller denomination that divides it evenly, and the
+   matching number of smaller bands combines up. Example: 100 mg combines 2 into 200 mg or 5 into 500 mg. */
+function tradeOptions(s){
+  var opts=[],up=0;
+  for(var i=s-1;i>=0&&opts.length<3;i--){if(D[s].mg%D[i].mg===0)opts.push('<button data-break="'+i+'">Break 1 into '+(D[s].mg/D[i].mg)+' x '+D[i].l+'</button>')}
+  for(var j=s+1;j<D.length&&up<2;j++){if(D[j].mg%D[s].mg===0){opts.push('<button class="up" data-comb="'+j+'">Combine '+(D[j].mg/D[s].mg)+' into 1 x '+D[j].l+'</button>');up++}}
+  return opts;
+}
+
+function bands(){
+  var s=S.sel;
+  return '<div class="top">'+back+'<h2 tabindex="-1">Rainbow bands</h2></div><div class="pad"><p class="note" style="font-size:12px">Every signed 30-second reading mints a band. A 500 mg band is one panel in full sun for 30 seconds. Bands accumulate and trade like coins: 500 mg is 5 x 100 mg or 10 x 50 mg.</p>'
+  +'<div class="card" style="padding:0;overflow:hidden">'+D.map(function(d,i){var ch='';for(var k=0;k<Math.min(S.counts[i],14);k++)ch+='<i style="background:'+d.c+'"></i>';return '<button class="band" data-sel="'+i+'" aria-pressed="'+(i===s)+'"><span class="sw" style="background:'+d.c+'" aria-hidden="true"></span><b style="font-size:13px">'+d.l+'</b><span class="chips" aria-hidden="true">'+ch+'</span><span style="text-align:right;font-size:13px;font-weight:600">'+S.counts[i]+' held</span></button>'}).join('')+'</div>'
+  +'<div class="row" style="font-size:12px;color:#546747;margin:10px 0"><span>Total in bands</span><b style="color:#262A34" id="total">'+fmt(total())+' CO2</b></div>'
+  +'<div class="dark" style="border-radius:16px;padding:14px 16px;gap:10px"><div class="row"><span class="lbl">Trade</span><b style="font-size:13px">Selected: '+D[s].l+' band</b></div><div class="trade">'+tradeOptions(s).join('')+'</div><span style="font-size:11px;color:#C2D6B8" id="msg">'+S.msg+'</span></div></div>'
+  +'<div class="foot" style="justify-content:center"><span>No fees. Every band carries the panel signature. Mine the Sun.</span></div>';
+}
+
+var VIEWS={home:home,gift:gift,statement:statement,bands:bands};
+
+function render(focusSel){
+  document.getElementById('tabs').innerHTML=SCREENS.map(function(s){return '<button data-tab="1" data-go="'+s[0]+'" aria-pressed="'+(S.screen===s[0])+'">'+s[1]+'</button>'}).join('');
+  document.getElementById('phone').innerHTML=VIEWS[S.screen]();
+  if(focusSel){var f=document.querySelector(focusSel);if(f)f.focus({preventScroll:true})}
+}
+
+/* Hash routing: #home, #gift, #statement, #bands. Unknown or empty shows home. */
+function screenFromHash(){var h=location.hash.replace(/^#/,'');return IDS.indexOf(h)>=0?h:'home'}
+var fromTab=false;
+function onRoute(){
+  S.screen=screenFromHash();S.sent=false;
+  render(fromTab?'#tabs [data-go="'+S.screen+'"]':'#phone h2');
+  fromTab=false;
+}
+function go(id,viaTab){
+  if(screenFromHash()===id&&location.hash==='#'+id){S.sent=false;render();return}
+  fromTab=!!viaTab;location.hash=id;
+}
+window.addEventListener('hashchange',onRoute);
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var d=b.dataset;var keep=null;
+  if(d.go){go(d.go,!!d.tab);return}
+  else if(d.to!==undefined){S.to=+d.to;S.sent=false;keep='[data-to="'+d.to+'"]'}
+  else if(d.amt!==undefined){S.amt=+d.amt;S.sent=false;keep='[data-amt="'+d.amt+'"]'}
+  else if(d.send){
+    var need=GIFTS[S.amt].mg,i=D.findIndex(function(x){return x.mg===need});
+    if(S.counts[i]<1){
+      /* A gift needs a band of that denomination: send the user to the bands screen */
+      S.sent=false;S.sel=i;S.msg='You hold no '+D[i].l+' band. Break a larger band or combine smaller ones, then gift.';
+      say(S.msg);go('bands');return;
+    }
+    S.counts[i]-=1;S.gifted+=1;S.sent=true;keep='[data-send]';
+    say('Sent. '+PEOPLE[S.to].n+' will see it in their account now.');
+  }
+  else if(d.sel!==undefined){S.sel=+d.sel;keep='[data-sel="'+d.sel+'"]'}
+  else if(d['break']!==undefined){var t=+d['break'],n=D[S.sel].mg/D[t].mg;
+    if(S.counts[S.sel]<1)S.msg='No '+D[S.sel].l+' band to break.';
+    else{S.counts[S.sel]-=1;S.counts[t]+=n;S.msg='Traded 1 x '+D[S.sel].l+' for '+n+' x '+D[t].l+'. Same CO2, same signatures.'}
+    say(S.msg);keep='[data-sel="'+S.sel+'"]'}
+  else if(d.comb!==undefined){var u=+d.comb,m=D[u].mg/D[S.sel].mg;
+    if(S.counts[S.sel]<m)S.msg='You need '+m+' x '+D[S.sel].l+' to make one '+D[u].l+'.';
+    else{S.counts[S.sel]-=m;S.counts[u]+=1;S.msg='Combined '+m+' x '+D[S.sel].l+' into 1 x '+D[u].l+'.'}
+    say(S.msg);keep='[data-sel="'+S.sel+'"]'}
+  else return;
+  render(keep?'#phone '+keep:null);
+});
+
+S.screen=screenFromHash();
+render();
+</script>
+</body>
+</html>

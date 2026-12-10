@@ -1,0 +1,3 @@
+# Bright Saver account concept
+
+A single-page concept mock-up of a fee-less “Bright Saver account” in which signed TRUEZERO panel readings mint rainbow bands of CO2 avoided that members can hold, trade and gift. It is a Sunified concept prepared for discussion with Bright Saver; it is not a Bright Saver product or service, and all figures are sample data. There is no build step: Vercel serves the static files in `public/` (set the project Output Directory to `public`, framework preset Other) at brightsaver.sunified.ai, and `public/robots.txt` plus a noindex meta tag keep it out of search engines.
